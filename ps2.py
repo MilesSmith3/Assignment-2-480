@@ -1,7 +1,7 @@
 # ps2.py
 # Layout a Circuit Board using a CSP
 # Starter Code by David Kopec
-# Completed by:
+# Completed by: Miles Smith
 from __future__ import annotations
 from csp import CSP, Constraint
 from typing import NamedTuple
