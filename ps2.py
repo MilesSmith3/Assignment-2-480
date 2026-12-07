@@ -30,10 +30,10 @@ def display_grid(grid: Grid) -> None:
     for row in grid:
         print("".join(row))
 
-def generate_domain(chip: Chip, grid: Grid) -> List[List[GridLocation]]:
+def generate_domain(chip: Chip, grid: Grid) -> list[list[GridLocation]]:
     rows, columns = len(grid), len(grid[0])
     orientations = {(chip.width, chip.height), (chip.height, chip.width)}
-    domain: List[List[GridLocation]] = []
+    domain: list[list[GridLocation]] = []
     for width, height in sorted(orientations):
         for row in range(rows - height + 1):
             for column in range(columns - width + 1):
@@ -43,12 +43,12 @@ def generate_domain(chip: Chip, grid: Grid) -> List[List[GridLocation]]:
     return domain
 
 
-class CircuitBoardConstraint(Constraint[int, List[GridLocation]]):
-    def __init__(self, chips: List[int]) -> None:
+class CircuitBoardConstraint(Constraint[int, list[GridLocation]]):
+    def __init__(self, chips: list[int]) -> None:
         super().__init__(chips)
         self.chips = chips
 
-    def satisfied(self, assignment: Dict[int, List[GridLocation]]) -> bool:
+    def satisfied(self, assignment: dict[int, list[GridLocation]]) -> bool:
         used = set()
         for locations in assignment.values():
             for location in locations:
